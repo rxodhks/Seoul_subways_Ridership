@@ -9,6 +9,16 @@ RAW(받은 그대로) → 정제 → 기준 → 지표 순서로 실행한다. �
 | `03_reference/` | M2 | 달력 테이블, 시간대 구분 기준 테이블 |
 | `04_metrics/` | M3 | 피크 집중도, 시차 구간 비중 |
 
+## 파일 목록
+
+| 파일 | 미션 | 내용 |
+|---|---|---|
+| `01_raw/m1_1_create_raw_table.sql` | M1-1, M1-2 | RAW 테이블 DDL, 테이블·열 COMMENT, 적재 후 파일 정보 UPDATE |
+| `01_raw/m1_2_check_raw_load.sql` | M1-2 | 적재 검증 쿼리(행 수, 사용월, 3·7월 행 수, 승차 합계, 파일 정보 NULL) |
+| `01_raw/m1_2_check_raw_nulls.sql` | M1-2 | 데이터 사전에서 열 목록을 읽어 55열의 NULL 여부를 검사하는 PL/SQL(DataGrip에서는 DBMS_OUTPUT을 켜야 출력됨) |
+
+파일은 DataGrip 콘솔에서 작성한 원문 그대로 옮겼다.
+
 ## 파일 이름 규칙
 
 `m{미션}_{순번}_{동사}_{대상}.sql` (예: `m1_1_create_raw_table.sql`, `m1_2_check_raw_load.sql`)

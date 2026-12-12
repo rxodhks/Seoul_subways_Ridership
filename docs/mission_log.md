@@ -38,6 +38,8 @@
 - `raw_subway_hourly_ridership` 생성: 원본 52열 + 적재 관리용 3열(`load_file_path`, `load_file_name`, `loaded_at`) = 55열
 - 테이블 COMMENT 1개, 열 COMMENT 55개로 원본 한글 컬럼명과 의미를 기록
 
+**파일**: [`sql/01_raw/m1_1_create_raw_table.sql`](../sql/01_raw/m1_1_create_raw_table.sql)
+
 **설계 판단**
 - RAW에는 PK를 두지 않았다. 원본 중복(2026년 3월·7월)을 그대로 보존해야 정제 단계에서 확인하고 제거할 수 있다.
 - 사용월·작업일자는 원본 문자열 그대로 보존하고, 날짜 변환은 정제 단계에서 한다.
@@ -55,6 +57,8 @@
 - 원본(CP949) 파일을 영문 이름 `Seoul_Subways_Ridership_info(original).csv`로 바꿔 DataGrip으로 적재(인코딩 x-windows-949, 첫 행 헤더, 원본 52열을 앞 52개 열에 매핑)
 - 헤더가 한글이라 이름으로 자동 매핑되지 않으므로, 마지막 열 "작업일자"가 `src_work_date`로 가는지 직접 확인
 - 적재 관리용 열 `load_file_path`, `load_file_name`을 UPDATE로 채우고 COMMIT. `loaded_at`은 `DEFAULT SYSDATE`로 자동 입력
+
+**파일**: [`m1_2_check_raw_load.sql`](../sql/01_raw/m1_2_check_raw_load.sql), [`m1_2_check_raw_nulls.sql`](../sql/01_raw/m1_2_check_raw_nulls.sql). 파일 정보 UPDATE는 `m1_1_create_raw_table.sql` 끝에 있다.
 
 **검증 결과** (기대값은 원본 CSV를 직접 읽어 잰 값)
 
