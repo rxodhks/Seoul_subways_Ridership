@@ -1,4 +1,4 @@
-# 원본·가공 데이터: 공개 저장소에 올리지 않는다 (받는 법은 data/README.md)
+# 원본 데이터와 가공 데이터는 공개 저장소에 올리지 않는다 (내려받는 방법은 data/README.md 참고)
 data/raw/*
 data/processed/*
 !data/raw/.gitkeep
@@ -6,7 +6,7 @@ data/processed/*
 *.csv
 *.xlsx
 *.parquet
-# 예외: 결과 요약처럼 작게 공개할 CSV는 아래처럼 개별 허용한다
+# 예외: 결과 요약처럼 용량이 작은 공개용 CSV는 아래와 같이 파일별로 허용한다
 # !reports/tables/*.csv
 
 # DB 접속 정보
