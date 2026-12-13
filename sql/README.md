@@ -16,6 +16,9 @@ RAW(원본 그대로) → 정제 → 기준 → 지표 순서로 실행한다. �
 | `01_raw/m1_1_create_raw_table.sql` | M1-1, M1-2 | RAW 테이블 DDL, 테이블과 열의 COMMENT, 적재 후 파일 정보를 입력하는 UPDATE |
 | `01_raw/m1_2_check_raw_load.sql` | M1-2 | 적재 검증 쿼리(전체 행 수, 사용월, 2026년 3월·7월 행 수, 승차 인원 합계, 파일 정보 NULL 건수) |
 | `01_raw/m1_2_check_raw_nulls.sql` | M1-2 | 데이터 사전에서 열 목록을 조회하여 55개 열의 NULL 존재 여부를 검사하는 PL/SQL(DataGrip에서는 DBMS_OUTPUT을 활성화해야 결과가 출력됨) |
+| `02_clean/m1_3_create_cln_table.sql` | M1-3-1 | 정제 테이블 DDL을 생성하는 메타 쿼리, `DROP TABLE IF EXISTS`, 실제로 실행한 CTAS 문장 |
+| `02_clean/m1_3_check_cln_table.sql` | M1-3-1 | 정제 테이블 검증 쿼리(전체 행 수, 2026년 3월·7월 행 수, 52개 열 기준 완전 중복, 키 중복, RAW 대비 사용월별 행 수와 합계 차이) |
+| `02_clean/m1_3_check_cln_nulls.sql` | M1-3-1 | 정제 테이블 52개 열의 NULL 존재 여부를 검사하는 PL/SQL |
 
 SQL 파일은 DataGrip 콘솔에서 작성한 원문을 수정하지 않고 옮겼다.
 
