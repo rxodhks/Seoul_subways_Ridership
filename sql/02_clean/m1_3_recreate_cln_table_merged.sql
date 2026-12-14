@@ -1,8 +1,12 @@
 --=================================================================================================================
+    -- 메인 CLN 테이블 생성 --
 -- 경의선 중복 행 처리를 위한 CLN 테이블 재생성
 -- 값의 크기가 작은 행(ROW)을 보존하기 위해 행을 합친다 (값이 작은 행 (총 415명) 이라는 데이터를 살려야 한다)
 -- 같은 사용월·호선명·지하철역 행의 48개 수치열을 더해 한 행으로 만드는 SQL을 작성한다.
--- CLN 테이블은 원천 데이터를 중복 제거 정제를 진행한 테이블이기 때문에 새로운 테이블 생성 없이 기존 테이블에서 진행한다
+-- CLN 테이블은 원천 데이터를 중복 제거 정제를 진행한 테이블이기 때문에 CLN의 CTAS 안에서 DISTINCT 후 SUM으로 합침
+
+DROP TABLE IF EXISTS CLN_SUBWAY_HOURLY_RIDERSHIP;
+
 SELECT 'CREATE TABLE CLN_SUBWAY_HOURLY_RIDERSHIP AS SELECT '
     || LISTAGG(
            CASE WHEN DATA_TYPE = 'NUMBER'

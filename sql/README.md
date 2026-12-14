@@ -19,7 +19,8 @@ RAW(원본 그대로) → 정제 → 기준 → 지표 순서로 실행한다. �
 | `02_clean/m1_3_create_cln_table.sql` | M1-3-1 | 정제 테이블 DDL을 생성하는 메타 쿼리, `DROP TABLE IF EXISTS`, 실제로 실행한 CTAS 문장(M1-3-2의 재생성 문장으로 대체됨) |
 | `02_clean/m1_3_check_cln_table.sql` | M1-3-1 | 정제 테이블 검증 쿼리(전체 행 수, 2026년 3월·7월 행 수, 52개 열 기준 완전 중복, 키 중복, RAW 대비 사용월별 행 수와 합계 차이) |
 | `02_clean/m1_3_check_cln_nulls.sql` | M1-3-1 | 정제 테이블 52개 열의 NULL 존재 여부를 검사하는 PL/SQL |
-| `02_clean/m1_3_recreate_cln_table_merged.sql` | M1-3-2 | 완전 중복 제거와 경의선 분할 행 합산을 한 CTAS로 처리하는 정제 테이블 재생성 문장, 이 문장을 생성하는 메타 쿼리, 수치 열 2개짜리 축소판(주석), 테이블·열 COMMENT |
+| `02_clean/m1_3_recreate_cln_table_merged.sql` | M1-3-2 | `DROP TABLE IF EXISTS`, 완전 중복 제거와 경의선 분할 행 합산을 한 CTAS로 처리하는 정제 테이블 재생성 문장, 이 문장을 생성하는 메타 쿼리, 수치 열 2개짜리 축소판(주석), 테이블·열 COMMENT |
+| `02_clean/m1_3_check_cln_merged.sql` | M1-3-2 | 경의선 분할 행 합산 후 검증 쿼리(전체 행 수, 키 중복, 48개 열 합계, 완전 중복을 제거한 RAW 대비 호선별 행 수와 합계 차이) |
 
 SQL 파일은 DataGrip 콘솔에서 작성한 원문을 수정하지 않고 옮겼다.
 
