@@ -21,6 +21,7 @@ RAW(원본 그대로) → 정제 → 기준 → 지표 순서로 실행한다. �
 | `02_clean/m1_3_check_cln_nulls.sql` | M1-3-1 | 정제 테이블 52개 열의 NULL 존재 여부를 검사하는 PL/SQL |
 | `02_clean/m1_3_recreate_cln_table_merged.sql` | M1-3-2 | `DROP TABLE IF EXISTS`, 완전 중복 제거와 경의선 분할 행 합산을 한 CTAS로 처리하는 정제 테이블 재생성 문장, 이 문장을 생성하는 메타 쿼리, 수치 열 2개짜리 축소판(주석), 테이블·열 COMMENT |
 | `02_clean/m1_3_check_cln_merged.sql` | M1-3-2 | 경의선 분할 행 합산 후 검증 쿼리(전체 행 수, 키 중복, 48개 열 합계, 완전 중복을 제거한 RAW 대비 호선별 행 수와 합계 차이) |
+| `02_clean/m1_3_find_station_name_changes.sql` | M1-3-3 | 역명 변경 후보 찾기(중간에 사라진·생긴 (호선, 역) 조합, 다음 달 새 역명과의 짝, LIKE로 잡히지 않는 12개 역을 찾는 NOT EXISTS 쿼리)와 12개 역의 판단 주석 |
 
 SQL 파일은 DataGrip 콘솔에서 작성한 원문을 수정하지 않고 옮겼다.
 
