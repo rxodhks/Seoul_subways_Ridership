@@ -177,9 +177,11 @@ UPDATE REF_STATION_NAME_MAP M
 SET STD_STATION_NAME = '숙대입구(서울시교육청)', MODIFY_TYPE = '부역명 추가', REASON = '연쇄 변경 : 숙대입구 (~201609) -> 숙대입구(갈월) (~202607) -> 숙대입구(서울시교육청) (202608~)'
 WHERE M.STATION_NAME = '숙대입구' AND M.LINE_NAME = '4호선';
 
+-- (셀프조인 다단계 이력 조회) 수정 사항이 '변경 없음'이 아니며, 변경된 호선명과 변경되기 전 호선명이 서로 같은 조건으로 조인을 진행하며,
+-- 그 중 변경된 역명과 변경되기 전의 역명이 서로 같은 것을 결과로 도출한다
 SELECT MR.LINE_NAME ,MR.STATION_NAME, MR.STD_STATION_NAME , SR.STD_STATION_NAME AS 최종_표준_역명
 FROM REF_STATION_NAME_MAP MR
-JOIN REF_STATION_NAME_MAP SR ON MR.LINE_NAME = SR.LINE_NAME
+JOIN REF_STATION_NAME_MAP SR ON MR.STD_LINE_NAME = SR.LINE_NAME
 WHERE MR.STD_STATION_NAME = SR.STATION_NAME AND SR.MODIFY_TYPE <> '변경 없음';
 
 COMMIT;
