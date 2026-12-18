@@ -23,6 +23,8 @@ RAW(원본 그대로) → 정제 → 기준 → 지표 순서로 실행한다. �
 | `02_clean/m1_3_check_cln_merged.sql` | M1-3-2 | 경의선 분할 행 합산 후 검증 쿼리(전체 행 수, 키 중복, 48개 열 합계, 완전 중복을 제거한 RAW 대비 호선별 행 수와 합계 차이) |
 | `02_clean/m1_3_find_station_name_changes.sql` | M1-3-3 | 역명 변경 후보 찾기(중간에 사라진·생긴 (호선, 역) 조합, 다음 달 새 역명과의 짝, LIKE로 잡히지 않는 12개 역을 찾는 NOT EXISTS 쿼리)와 12개 역의 판단 주석 |
 | `02_clean/m1_3_create_station_name_map.sql` | M1-3-3 | 역명 매핑 테이블 DDL(PK, CHECK, NOT NULL), 714개 조합 INSERT, LIKE 후보 뷰와 65행 UPDATE, 남은 대상 28행 조회, 수동 판단용 승차 합계 조회, 수동 판단 12행과 연쇄 변경 1행 UPDATE, 연쇄 찾기 쿼리 |
+| `02_clean/m1_3_update_station_name_map_manual.sql` | M1-3-3 | 호선명 변경 후보 찾기와 승차 합계 조회, 9호선2단계 5행 UPDATE(호선명 변경), 원래 이름으로 돌아온 상봉 후보 조회(`NOT EXISTS`), 상봉(시외버스터미널) 2행 UPDATE(부역명 삭제) |
+| `02_clean/m1_3_check_station_name_map.sql` | M1-3-3 | 역명 매핑 검증 쿼리 6종(전체·유형별 행 수, 표준 조합 수, 연쇄 변경, 정제 테이블 JOIN 행 수, 매핑에 없는 행, 매핑 후 중복 그룹 수) |
 
 SQL 파일은 DataGrip 콘솔에서 작성한 원문을 수정하지 않고 옮겼다.
 
