@@ -6,7 +6,7 @@ RAW(원본 그대로) → 정제 → 기준 → 지표 순서로 실행한다. �
 | --- | --- | --- |
 | `01_raw/` | M1-1, M1-2 | RAW 테이블 DDL과 COMMENT, 적재 후 검증 쿼리 |
 | `02_clean/` | M1-3 | 월 단위 중복 제거, 역명 매핑, UNPIVOT으로 long 형태 테이블 생성 |
-| `03_reference/` | M1-3, M2 | 분석 범위·기간 기준 테이블과 누락 판정 뷰, 달력 테이블, 시간대 구분 기준 테이블 |
+| `03_reference/` | M1-3, M2 | 분석 범위·기간 기준 테이블과 누락 판정 뷰, 공휴일 테이블과 달력 뷰, 시간대 구분 기준 테이블 |
 | `04_metrics/` | M3 | 피크 집중도, 시차 구간 비중 |
 
 ## 파일 목록
@@ -27,6 +27,9 @@ RAW(원본 그대로) → 정제 → 기준 → 지표 순서로 실행한다. �
 | `02_clean/m1_3_check_station_name_map.sql` | M1-3-3 | 역명 매핑 검증 쿼리 6종(전체·유형별 행 수, 표준 조합 수, 연쇄 변경, 정제 테이블 JOIN 행 수, 매핑에 없는 행, 매핑 후 중복 그룹 수) |
 | `02_clean/m1_3_create_cln_long_table.sql` | M1-3-4 | 정제 테이블을 UNPIVOT한 long 형태 테이블 CTAS(`DROP TABLE IF EXISTS`), (승차, 하차) 쌍 24개를 만드는 메타 쿼리, 테이블·열 COMMENT, 검증 쿼리(행 수, 합계, 키 중복) |
 | `03_reference/m1_3_create_analysis_scope.sql` | M1-3 | 분석 범위 테이블(630행, 분석 포함 여부와 근거)과 정책 전후 기간 테이블 DDL·INSERT(`DROP TABLE IF EXISTS`), 기간의 빈 시작·끝 달을 채우는 기간 뷰, 누락 판정 뷰 |
+| `03_reference/m2_1_create_holiday_tables.sql` | M2-1, M2-2 | 공휴일 API 원본 테이블 DDL과 검증 쿼리 4종, API에 빠진 휴일을 넣는 보완 테이블 DDL·INSERT, 테이블·열 COMMENT |
+| `03_reference/m2_3_create_holiday_view.sql` | M2-3 | 두 테이블을 합쳐 날짜당 한 행으로 만드는 휴일 뷰, COMMENT, 검증 쿼리 4종 |
+| `03_reference/m2_4_create_calendar_views.sql` | M2-4, M2-5 | 하루 단위 달력 뷰, 월별 평일 비율 뷰, 검증 쿼리, COMMENT |
 
 SQL 파일은 DataGrip 콘솔에서 작성한 원문을 수정하지 않고 옮겼다.
 
