@@ -53,3 +53,5 @@ COMMENT ON COLUMN V_MONTHLY_OVERALL_METRICS.STAGGERED_EVENING_RATIO IS
     '퇴근 시차(16~17시, 19~20시) 비중(%). 소수 넷째 자리로 반올림.';
 COMMENT ON COLUMN V_MONTHLY_OVERALL_METRICS.POLICY_APPLIED_FLAG IS
     '정책 시행 여부. 1 = 시행 후 기간의 시작 달부터, 0 = 그 이전. 시작 달은 V_PERIOD_AUTO_FILL의 POST 기간에서 가져옴.';
+COMMENT ON COLUMN V_MONTHLY_OVERALL_METRICS.COVID_FLAG IS
+    '코로나 거리두기 기간 여부. 1 = 기간에 포함되는 달, 0 = 그 외. 시작 달과 끝 달은 V_PERIOD_AUTO_FILL의 COVID 기간에서 가져옴. 분석에서 이 기간의 비중 수준 차이를 보정하는 데 사용.';
