@@ -30,8 +30,12 @@ RAW(원본 그대로) → 정제 → 기준 → 지표 순서로 실행한다. �
 | `03_reference/m2_1_create_holiday_tables.sql` | M2-1, M2-2 | 공휴일 API 원본 테이블 DDL과 검증 쿼리 4종, API에 빠진 휴일을 넣는 보완 테이블 DDL·INSERT, 테이블·열 COMMENT |
 | `03_reference/m2_3_create_holiday_view.sql` | M2-3 | 두 테이블을 합쳐 날짜당 한 행으로 만드는 휴일 뷰, COMMENT, 검증 쿼리 4종 |
 | `03_reference/m2_4_create_calendar_views.sql` | M2-4, M2-5 | 하루 단위 달력 뷰, 월별 평일 비율 뷰, 검증 쿼리, COMMENT |
+| `03_reference/m2_6_create_time_slot_category.sql` | M2-6 | 시간대 구분 기준 테이블 DDL(`DROP TABLE IF EXISTS`)과 24행 INSERT, COMMENT, 검증 쿼리 3종 |
+| `04_metrics/m3_1_create_station_peak_view.sql` | M3-1 | 역별 월별 피크·시차 비중 뷰, 검증 쿼리 4종 |
+| `04_metrics/m3_2_create_overall_metrics_view.sql` | M3-2 | 전체 역을 합친 월별 지표 뷰(평일 비율, 정책 시행 여부 포함), 검증 쿼리 3종 |
+| `04_metrics/m3_3_add_view_comments.sql` | M3 | 두 지표 뷰의 테이블·열 COMMENT |
 
-SQL 파일은 DataGrip 콘솔에서 작성한 원문을 수정하지 않고 옮겼다.
+SQL 파일은 DataGrip 콘솔에서 작성한 원문을 수정하지 않고 옮겼다. 단, `m3_3_add_view_comments.sql`은 콘솔을 거치지 않고 저장소에 바로 추가했다.
 
 ## 파일 이름 규칙
 
