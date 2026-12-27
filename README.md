@@ -35,7 +35,7 @@
 | M1 | RAW 적재 → 정제(중복 제거, 역명 매핑, long 형태 테이블 생성) | sql/01_raw, sql/02_clean | 완료 |
 | M2 | 공휴일 수집과 달력, 시간대 구분 기준 테이블 | src/, sql/03_reference | 완료 |
 | M3 | 피크 집중도, 시차 구간 비중 지표 계산 | sql/04_metrics | 완료 |
-| M4 | 중단 시계열 분석(ITS), 플라세보 검증 | notebooks/ | 예정 |
+| M4 | 중단 시계열 분석(ITS), 플라세보 검증 | src/ | 완료 |
 | M5 | k-means 군집으로 역 유형 분류, 유형별 효과 분석 | notebooks/ | 예정 |
 | M6 | 민감도 분석, 타당성 점검 | notebooks/ | 예정 |
 | M7 | 결론, 실행 제안, 대시보드 | reports/ | 예정 |
@@ -51,6 +51,7 @@
 | 적재할 때 열이 한 칸씩 밀려도 행 수는 정상으로 나옴 | 07\~08시 승차 인원 합계와 마지막 열의 합계를 원본 파일과 비교 | 합계 비교를 적재 검증 항목에 포함 |
 | `DISTINCT *`로 중복을 제거한 결과가 기대값보다 1행 많음 | 남은 중복 행 2개를 비교해 적재 시각(`loaded_at`)만 1초 다른 것을 확인 | 중복 판단 기준에서 적재 관리용 열을 제외하고 원본 52개 열만 사용 |
 | 검증 쿼리가 잘못된 논리로도 우연히 기대값과 같은 결과를 출력함 | 가상 데이터와 존재하지 않는 월(209901)을 넣어 쿼리 자체를 시험 | 조건부 집계로 변경하여 데이터가 없는 월은 0으로 표시되게 함 |
+| 전체 143개월 모형에서 정책 시행 뒤 피크 비중이 0.96%p 감소한 것으로 나옴 | 정책이 없던 2025년 4월로 플라세보 검증을 하자 0.87%p 감소로 나옴 | 정책 효과로 보지 않고, 거리두기 이후 55개월로 다시 분석(시행 전후의 차이를 확인하지 못함) |
 
 상세 기록: [docs/mission_log.md](docs/mission_log.md), [docs/data_quality_log.md](docs/data_quality_log.md)
 
@@ -72,8 +73,8 @@
 ```text
 ├── data/        원본 데이터 내려받는 방법 (원본 CSV는 저장소에 포함하지 않음)
 ├── sql/         Oracle SQL, 실행 순서: RAW → 정제 → 기준 → 지표
-├── notebooks/   Python 분석 (ITS, 군집 분석, 민감도 분석)
-├── src/         데이터 수집 스크립트, 여러 노트북에서 공통으로 사용하는 Python 함수
+├── notebooks/   Python 분석 (군집 분석, 민감도 분석)
+├── src/         Python 스크립트 (공휴일 수집, 월별 그래프, ITS와 플라세보 검증)
 ├── reports/     그림, 대시보드
 └── docs/        분석 정의, 데이터 품질 기록, 결정 기록, 진행 기록
 ```
@@ -81,4 +82,5 @@
 ## 환경
 
 - DB: Oracle AI Database 26ai, 작업 도구 DataGrip
-- Python: M4 단계에서 requirements.txt를 추가할 예정
+- Python 3.14, 패키지는 [requirements.txt](requirements.txt) 참고
+- DB 접속 정보는 환경 변수 `ORACLE_USER`, `ORACLE_PASSWORD`, `ORACLE_DSN`에서 읽는다. 그래프의 한글 글꼴은 Windows의 맑은 고딕(Malgun Gothic)을 사용한다.
